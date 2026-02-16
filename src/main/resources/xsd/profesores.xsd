@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://uteq.com/profesores/soap"
+           targetNamespace="http://uteq.com/profesores/soap"
+           elementFormDefault="qualified">
+
+    <!-- Solicitud de cálculo de salario -->
+    <xs:element name="CalcularSalarioRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="categoriaAcademica" type="xs:string"/>
+                <xs:element name="anosExperiencia" type="xs:int"/>
+                <xs:element name="horasSemanales" type="xs:int"/>
+                <xs:element name="tieneDoctorado" type="xs:boolean"/>
+                <xs:element name="tieneMaestria" type="xs:boolean"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Respuesta del cálculo de salario -->
+    <xs:element name="CalcularSalarioResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="salarioBase" type="xs:double"/>
+                <xs:element name="bonoExperiencia" type="xs:double"/>
+                <xs:element name="bonoTitulo" type="xs:double"/>
+                <xs:element name="salarioTotal" type="xs:double"/>
+                <xs:element name="detalleCalculo" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Solicitud de validación de credenciales -->
+    <xs:element name="ValidarCredencialesRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="tituloGrado" type="xs:string"/>
+                <xs:element name="institucion" type="xs:string"/>
+                <xs:element name="anioGraduacion" type="xs:int"/>
+                <xs:element name="numeroRegistro" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Respuesta de validación de credenciales -->
+    <xs:element name="ValidarCredencialesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="esValido" type="xs:boolean"/>
+                <xs:element name="mensaje" type="xs:string"/>
+                <xs:element name="categoriaAsignada" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
